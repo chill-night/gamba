@@ -1,0 +1,16 @@
+# Sample Environment File for Testing
+# This is a test fixture with mock/placeholder values (NO real secrets)
+# Used for pytest fixtures; test suite will not use actual API keys
+
+# Database
+DB_PATH=/tmp/test_gamba.db
+
+# API Keys (placeholder/test values)
+OPENROUTER_API_KEY=sk-test-placeholder-key-12345
+TAVILY_API_KEY=test-tavily-placeholder-key
+
+# Logging
+LOG_LEVEL=INFO
+
+# Execution Mode
+EXECUTION_MODE=paper

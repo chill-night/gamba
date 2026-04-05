@@ -1,0 +1,57 @@
+[
+  {
+    "id": "0x001a",
+    "title": "Will BTC reach $100K by year-end 2024?",
+    "category": "crypto",
+    "settlement_date": "2024-12-31T23:59:59Z",
+    "last_seen": "2024-03-28T10:00:00Z",
+    "status": "open",
+    "volume_24h_usd": 150000.0,
+    "yes_price": 0.68,
+    "no_price": 0.32
+  },
+  {
+    "id": "0x002b",
+    "title": "Will Trump win 2024 presidential election?",
+    "category": "politics",
+    "settlement_date": "2024-11-06T23:59:59Z",
+    "last_seen": "2024-03-28T10:00:00Z",
+    "status": "open",
+    "volume_24h_usd": 500000.0,
+    "yes_price": 0.55,
+    "no_price": 0.45
+  },
+  {
+    "id": "0x003c",
+    "title": "Will US unemployment drop below 4% by Q2 2024?",
+    "category": "macro",
+    "settlement_date": "2024-06-30T23:59:59Z",
+    "last_seen": "2024-03-28T10:00:00Z",
+    "status": "open",
+    "volume_24h_usd": 75000.0,
+    "yes_price": 0.42,
+    "no_price": 0.58
+  },
+  {
+    "id": "0x004d",
+    "title": "Will Ethereum 2.0 staking rewards exceed 5% APY?",
+    "category": "crypto",
+    "settlement_date": "2024-12-31T23:59:59Z",
+    "last_seen": "2024-03-28T10:00:00Z",
+    "status": "open",
+    "volume_24h_usd": 250000.0,
+    "yes_price": 0.72,
+    "no_price": 0.28
+  },
+  {
+    "id": "0x005e",
+    "title": "Will Fed raise rates above 5.5% in 2024?",
+    "category": "macro",
+    "settlement_date": "2024-12-31T23:59:59Z",
+    "last_seen": "2024-03-28T10:00:00Z",
+    "status": "open",
+    "volume_24h_usd": 120000.0,
+    "yes_price": 0.38,
+    "no_price": 0.62
+  }
+]

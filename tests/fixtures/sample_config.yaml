@@ -1,0 +1,52 @@
+# Sample Configuration for Testing
+# This is a test fixture with mock/default values (NO real secrets)
+# Used for pytest fixtures before any implementation code is written
+
+mode:
+  execution: "paper"  # Default to paper trading mode
+  model: "openrouter/auto"  # LLM model selector
+  log_level: "INFO"
+
+trading:
+  paper_starting_balance: 1000.0
+  gap_threshold: 0.10
+  max_position_pct: 0.05
+  max_position_abs: 50.0
+  max_open_positions: 5
+  max_markets_per_cycle: 10
+
+market_filters:
+  categories:
+    - "crypto"
+    - "politics"
+    - "macro"
+  min_volume_usd: 10000.0
+  min_hours_remaining: 1
+  max_days_remaining: 30
+  price_min: 0.10
+  price_max: 0.90
+
+scheduling:
+  poll_interval_minutes: 30
+  reflection_time: "23:00"
+  settlement_check_interval_minutes: 60
+
+risk:
+  daily_loss_limit_pct: 0.15
+  kill_switch_enabled: true
+
+api:
+  tavily_monthly_limit: 1000
+  tavily_daily_budget: 30
+  rss_fallback_enabled: true
+  rss_feeds:
+    crypto:
+      - "https://coindesk.com/arc/outboundfeeds/rss/"
+      - "https://cointelegraph.com/rss"
+    politics:
+      - "https://feeds.reuters.com/reuters/politicsNews"
+      - "https://rss.politico.com/politics-news.xml"
+    macro:
+      - "https://feeds.reuters.com/reuters/businessNews"
+      - "https://feeds.reuters.com/reuters/businessNews"
+  model_requests_per_hour: 20

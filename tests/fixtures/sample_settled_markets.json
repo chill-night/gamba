@@ -1,0 +1,54 @@
+[
+  {
+    "id": "market-settled-yes-1",
+    "title": "Will Bitcoin reach $100k by end of Q2 2026?",
+    "category": "crypto",
+    "settlement_date": "2026-06-30T23:59:59Z",
+    "last_seen": "2026-04-01T12:00:00Z",
+    "status": "resolved",
+    "volume_24h_usd": 50000.0,
+    "yes_price": 1.0,
+    "no_price": 0.0,
+    "resolution_outcome": "YES",
+    "resolution_timestamp": "2026-07-01T00:00:00Z"
+  },
+  {
+    "id": "market-settled-no-1",
+    "title": "Will Ethereum experience 51% attack by EOY 2026?",
+    "category": "crypto",
+    "settlement_date": "2026-12-31T23:59:59Z",
+    "last_seen": "2026-04-01T12:00:00Z",
+    "status": "resolved",
+    "volume_24h_usd": 25000.0,
+    "yes_price": 0.0,
+    "no_price": 1.0,
+    "resolution_outcome": "NO",
+    "resolution_timestamp": "2027-01-01T00:00:00Z"
+  },
+  {
+    "id": "market-settled-yes-2",
+    "title": "Will US inflation exceed 4% in Q2 2026?",
+    "category": "macro",
+    "settlement_date": "2026-06-30T23:59:59Z",
+    "last_seen": "2026-04-01T12:00:00Z",
+    "status": "resolved",
+    "volume_24h_usd": 75000.0,
+    "yes_price": 1.0,
+    "no_price": 0.0,
+    "resolution_outcome": "YES",
+    "resolution_timestamp": "2026-07-01T00:00:00Z"
+  },
+  {
+    "id": "market-settled-no-2",
+    "title": "Will the Fed raise rates by 50bps before June 2026?",
+    "category": "macro",
+    "settlement_date": "2026-06-30T23:59:59Z",
+    "last_seen": "2026-04-01T12:00:00Z",
+    "status": "resolved",
+    "volume_24h_usd": 100000.0,
+    "yes_price": 0.0,
+    "no_price": 1.0,
+    "resolution_outcome": "NO",
+    "resolution_timestamp": "2026-06-30T15:00:00Z"
+  }
+]

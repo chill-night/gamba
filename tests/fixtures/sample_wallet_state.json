@@ -1,0 +1,23 @@
+{
+  "valid_wallet": {
+    "address": "0x1234567890123456789012345678901234567890",
+    "balance": "1.5",
+    "chain_connected": true,
+    "network": "polygon",
+    "nonce": 42
+  },
+  "disconnected_wallet": {
+    "address": "0x0987654321098765432109876543210987654321",
+    "balance": "0.0",
+    "chain_connected": false,
+    "network": null,
+    "error": "Failed to connect to blockchain"
+  },
+  "insufficient_balance_wallet": {
+    "address": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "balance": "0.01",
+    "chain_connected": true,
+    "network": "polygon",
+    "nonce": 10
+  }
+}

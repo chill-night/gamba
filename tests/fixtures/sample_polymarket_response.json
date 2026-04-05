@@ -1,0 +1,112 @@
+[
+  {
+    "id": "0x123a",
+    "title": "Will Bitcoin reach $100K by end of Q2 2030?",
+    "category": "crypto",
+    "volume_24h_usd": 500000.0,
+    "yes_price": 0.72,
+    "no_price": 0.28,
+    "settlement_date": "2030-06-15T23:59:59Z",
+    "last_seen": "2030-03-28T10:00:00Z",
+    "status": "open"
+  },
+  {
+    "id": "0x234b",
+    "title": "Will Trump win 2030 election (early settlement)?",
+    "category": "politics",
+    "volume_24h_usd": 1200000.0,
+    "yes_price": 0.55,
+    "no_price": 0.45,
+    "settlement_date": "2030-06-01T23:59:59Z",
+    "last_seen": "2030-03-28T10:00:00Z",
+    "status": "open"
+  },
+  {
+    "id": "0x345c",
+    "title": "Will inflation drop below 2% in Q2 2030?",
+    "category": "macro",
+    "volume_24h_usd": 300000.0,
+    "yes_price": 0.38,
+    "no_price": 0.62,
+    "settlement_date": "2030-06-25T15:59:59Z",
+    "last_seen": "2030-03-28T10:00:00Z",
+    "status": "open"
+  },
+  {
+    "id": "0x456d",
+    "title": "Small volume market (FAILS MIN VOLUME)",
+    "category": "crypto",
+    "volume_24h_usd": 500.0,
+    "yes_price": 0.50,
+    "no_price": 0.50,
+    "settlement_date": "2030-06-30T23:59:59Z",
+    "last_seen": "2030-03-28T10:00:00Z",
+    "status": "open"
+  },
+  {
+    "id": "0x567e",
+    "title": "Price too low market (FAILS MIN PRICE)",
+    "category": "crypto",
+    "volume_24h_usd": 200000.0,
+    "yes_price": 0.05,
+    "no_price": 0.95,
+    "settlement_date": "2030-06-30T23:59:59Z",
+    "last_seen": "2030-03-28T10:00:00Z",
+    "status": "open"
+  },
+  {
+    "id": "0x678f",
+    "title": "Price too high market (FAILS MAX PRICE)",
+    "category": "politics",
+    "volume_24h_usd": 200000.0,
+    "yes_price": 0.95,
+    "no_price": 0.05,
+    "settlement_date": "2030-06-30T23:59:59Z",
+    "last_seen": "2030-03-28T10:00:00Z",
+    "status": "open"
+  },
+  {
+    "id": "0x789g",
+    "title": "Already resolved market (FAILS STATUS)",
+    "category": "crypto",
+    "volume_24h_usd": 200000.0,
+    "yes_price": 0.85,
+    "no_price": 0.15,
+    "settlement_date": "2030-03-15T23:59:59Z",
+    "last_seen": "2030-03-28T10:00:00Z",
+    "status": "resolved"
+  },
+  {
+    "id": "0x89ah",
+    "title": "Settlement too far away (FAILS MAX DAYS)",
+    "category": "macro",
+    "volume_24h_usd": 200000.0,
+    "yes_price": 0.45,
+    "no_price": 0.55,
+    "settlement_date": "2031-06-30T23:59:59Z",
+    "last_seen": "2030-03-28T10:00:00Z",
+    "status": "open"
+  },
+  {
+    "id": "0x9abi",
+    "title": "Settlement too soon (FAILS MIN HOURS)",
+    "category": "politics",
+    "volume_24h_usd": 200000.0,
+    "yes_price": 0.60,
+    "no_price": 0.40,
+    "settlement_date": "2030-03-28T10:30:00Z",
+    "last_seen": "2030-03-28T10:00:00Z",
+    "status": "open"
+  },
+  {
+    "id": "0xabcj",
+    "title": "Wrong category market (FAILS CATEGORY)",
+    "category": "sports",
+    "volume_24h_usd": 200000.0,
+    "yes_price": 0.50,
+    "no_price": 0.50,
+    "settlement_date": "2030-06-30T23:59:59Z",
+    "last_seen": "2030-03-28T10:00:00Z",
+    "status": "open"
+  }
+]

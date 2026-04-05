@@ -1,0 +1,36 @@
+{
+  "initial_state": {
+    "balance_usd": 10000.0,
+    "open_position_count": 0,
+    "daily_pnl_usd": 0.0,
+    "daily_trades_count": 0
+  },
+  "state_after_one_trade": {
+    "balance_usd": 9950.0,
+    "trade_cost": 50.0,
+    "open_position_count": 1,
+    "daily_pnl_usd": 0.0,
+    "daily_trades_count": 1
+  },
+  "state_with_losses": {
+    "balance_usd": 9500.0,
+    "total_daily_loss": 500.0,
+    "daily_loss_pct": 0.05,
+    "open_position_count": 2,
+    "daily_trades_count": 5
+  },
+  "state_at_kill_switch_threshold": {
+    "balance_usd": 9000.0,
+    "total_daily_loss": 1000.0,
+    "daily_loss_pct": 0.10,
+    "open_position_count": 3,
+    "daily_trades_count": 8,
+    "note": "At 10% loss — kill switch should trigger"
+  },
+  "max_position_state": {
+    "balance_usd": 8000.0,
+    "open_position_count": 10,
+    "daily_trades_count": 10,
+    "note": "At max positions — new trades rejected"
+  }
+}

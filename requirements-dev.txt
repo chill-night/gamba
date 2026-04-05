@@ -1,0 +1,4 @@
+# Development dependencies (includes all from requirements.txt)
+-r requirements.txt
+pytest-mock==3.14.0
+mypy==1.9.0

@@ -1,0 +1,76 @@
+{
+  "initial_state": {
+    "last_poll_cycle_at": null,
+    "last_settlement_check_at": null,
+    "last_daily_reflection_at": null,
+    "signals_processed_count": 0,
+    "markets_checked_count": 0,
+    "settled_trades_count": 0,
+    "total_pnl_calculated": 0.0
+  },
+  "after_first_poll_cycle": {
+    "last_poll_cycle_at": "2026-04-02T10:00:00Z",
+    "signals_processed_count": 3,
+    "markets_checked_count": 15,
+    "signals_saved": [
+      {"market_id": "market_001", "side": "YES", "probability": 0.72},
+      {"market_id": "market_002", "side": "NO", "probability": 0.31},
+      {"market_id": "market_003", "side": "YES", "probability": 0.68}
+    ]
+  },
+  "after_settlement_check": {
+    "last_settlement_check_at": "2026-04-02T11:00:00Z",
+    "settled_trades_count": 2,
+    "total_pnl_calculated": 125.50,
+    "settled_trades": [
+      {
+        "market_id": "market_settled_001",
+        "outcome": "YES",
+        "side": "YES",
+        "entry_price": 0.65,
+        "final_price": 1.0,
+        "quantity": 100,
+        "pnl": 35.0
+      },
+      {
+        "market_id": "market_settled_002",
+        "outcome": "NO",
+        "side": "YES",
+        "entry_price": 0.45,
+        "final_price": 0.0,
+        "quantity": 50,
+        "pnl": -22.5
+      }
+    ]
+  },
+  "after_daily_reflection": {
+    "last_daily_reflection_at": "2026-04-02T23:00:00Z",
+    "daily_trades_count": 10,
+    "daily_winrate_pct": 60.0,
+    "daily_pnl": 156.75,
+    "reflection_metrics": {
+      "win_trades": 6,
+      "loss_trades": 4,
+      "avg_win_size": 45.0,
+      "avg_loss_size": -22.0
+    }
+  },
+  "scheduler_state_with_active_jobs": {
+    "scheduler_running": true,
+    "jobs_configured": 3,
+    "poll_cycle_job_active": true,
+    "settlement_check_job_active": true,
+    "daily_reflection_job_active": true,
+    "next_poll_cycle_at": "2026-04-02T10:05:00Z",
+    "next_settlement_check_at": "2026-04-02T11:05:00Z",
+    "next_daily_reflection_at": "2026-04-03T01:00:00Z"
+  },
+  "job_error_state": {
+    "last_poll_cycle_at": "2026-04-02T10:00:00Z",
+    "last_poll_cycle_error": "APIError: Tavily API unavailable (timeout)",
+    "last_poll_cycle_error_handled": true,
+    "scheduler_still_running": true,
+    "next_poll_cycle_will_retry": true,
+    "note": "Error wrapped in try/except, scheduler continues"
+  }
+}

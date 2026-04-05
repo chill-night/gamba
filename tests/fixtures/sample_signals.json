@@ -1,0 +1,72 @@
+[
+  {
+    "market_id": "0x001a",
+    "signal": "BUY_YES",
+    "probability": 0.75,
+    "position_size_usd": 25.0,
+    "reasoning": "Strong technical + news alignment"
+  },
+  {
+    "market_id": "0x002b",
+    "signal": "BUY_NO",
+    "probability": 0.30,
+    "position_size_usd": 15.0,
+    "reasoning": "Market overpriced YES side"
+  },
+  {
+    "market_id": "0x003c",
+    "signal": "PASS",
+    "probability": 0.52,
+    "position_size_usd": 0.0,
+    "reasoning": "Too close to market price, gap < threshold"
+  },
+  {
+    "market_id": "0x004d",
+    "signal": "BUY_YES",
+    "probability": 0.88,
+    "position_size_usd": 35.0,
+    "reasoning": "Very high confidence, massive gap"
+  },
+  {
+    "market_id": "0x005e",
+    "signal": "PASS",
+    "probability": 0.45,
+    "position_size_usd": 0.0,
+    "reasoning": "Conflicting news sources, low confidence"
+  },
+  {
+    "market_id": "0x006f",
+    "signal": "BUY_NO",
+    "probability": 0.18,
+    "position_size_usd": 20.0,
+    "reasoning": "Strong bearish sentiment"
+  },
+  {
+    "market_id": "0x0070",
+    "signal": "BUY_YES",
+    "probability": 0.62,
+    "position_size_usd": 10.0,
+    "reasoning": "Modest outperformance vs market"
+  },
+  {
+    "market_id": "0x0081",
+    "signal": "PASS",
+    "probability": 0.51,
+    "position_size_usd": 0.0,
+    "reasoning": "Exactly on fence"
+  },
+  {
+    "market_id": "0x0092",
+    "signal": "BUY_YES",
+    "probability": 0.80,
+    "position_size_usd": 30.0,
+    "reasoning": "Bullish catalyst confirmed by news"
+  },
+  {
+    "market_id": "0x00a3",
+    "signal": "BUY_NO",
+    "probability": 0.25,
+    "position_size_usd": 22.0,
+    "reasoning": "Market pricing in unlikely scenario"
+  }
+]

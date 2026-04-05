@@ -1,0 +1,89 @@
+# Configuration for gamba - Polymarket Trading Bot
+# Copy this file to config.yaml and populate with your settings
+# Secrets should be set via .env file (never commit config.yaml with real secrets)
+
+mode:
+  execution: "paper"  # Options: "paper" (simulated), "live" (real orders)
+  model: "openrouter/auto"  # LLM model string (config-driven, swappable)
+  log_level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR
+
+trading:
+  paper_starting_balance: 1000.0  # Starting balance for paper trading simulation ($)
+  gap_threshold: 0.10  # Gap between market price and LLM probability (e.g., 0.10 = 10%)
+  max_position_pct: 0.05  # Max position size as % of balance (5%)
+  max_position_abs: 50.0  # Absolute max position size in dollars
+  max_open_positions: 5  # Maximum concurrent open positions
+  max_markets_per_cycle: 10  # Max markets evaluated per poll cycle
+
+market_filters:
+  categories:
+    - "crypto"
+    - "politics"
+    - "macro"
+  min_volume_usd: 10000.0  # Minimum 24h volume in USD
+  min_hours_remaining: 1  # Minimum hours until market settlement
+  max_days_remaining: 30  # Maximum days until market settlement
+  price_min: 0.10  # Minimum market price (probability)
+  price_max: 0.90  # Maximum market price (probability)
+
+scheduling:
+  poll_interval_minutes: 30  # Minutes between polling cycles
+  reflection_time: "23:00"  # Time of day for daily reflection (HH:MM format)
+  settlement_check_interval_minutes: 60  # Minutes between settlement checks
+
+risk:
+  daily_loss_limit_pct: 0.15  # Daily loss limit as % of starting balance (15%)
+  kill_switch_enabled: true  # Enable kill switch enforcement
+
+api:
+  tavily_monthly_limit: 1000  # Tavily monthly search budget
+  tavily_daily_budget: 30  # Daily Tavily search budget (resets 24h)
+  rss_fallback_enabled: true  # Activate RSS feeds when Tavily budget exhausted
+  rss_feeds:
+    crypto:
+      - "https://coindesk.com/arc/outboundfeeds/rss/"
+      - "https://cointelegraph.com/rss"
+    politics:
+      - "https://feeds.reuters.com/reuters/politicsNews"
+      - "https://rss.politico.com/politics-news.xml"
+    macro:
+      - "https://feeds.reuters.com/reuters/businessNews"
+      - "https://feeds.reuters.com/reuters/businessNews"
+  model_requests_per_hour: 20  # Rate limit: LLM requests per hour
+
+# CLI Reporting (M7)
+# The CLI tool generates trade reports and performance analytics.
+# Run with: python3 -m src.cli.cli --help
+# Examples:
+#   python3 -m src.cli.cli --period 1d --export table
+#   python3 -m src.cli.cli --period 7d --export csv
+#   python3 -m src.cli.cli --period all --export json
+# Available periods: 1d, 7d, 30d, all
+# Available export formats: table (default), csv, json
+# Available modes: paper (default), live
+cli:
+  default_period: "all"  # Default period for reports if not specified
+  default_export: "table"  # Default export format if not specified
+
+# Live Execution Guards (M8)
+# When running in live mode (execution: "live"), the system performs
+# startup guard checks to ensure safe trading conditions:
+# - Wallet connectivity and minimum balance verification
+# - API key validation for Polymarket CLOB
+# - Market data availability check
+# - Position limits and risk configuration validation
+#
+# Live mode requires environment variables:
+#   POLYMARKET_API_KEY: API key for Polymarket CLOB
+#   WALLET_PRIVATE_KEY: Wallet private key for signing transactions
+#   OPENROUTER_API_KEY: API key for LLM model (already required)
+#
+# Live mode also requires manual confirmation at startup:
+#   Type 'CONFIRM' when prompted to enable real trading
+#
+# Example startup with live mode:
+#   POLYMARKET_API_KEY=your-key WALLET_PRIVATE_KEY=your-key \
+#   EXECUTION_MODE=live python3 -m src
+live_guards:
+  enabled: true  # Enable guard checks before live trading
+  min_wallet_balance: 0.5  # Minimum ETH balance required (in network currency)

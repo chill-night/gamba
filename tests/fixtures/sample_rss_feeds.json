@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Bitcoin volatility remains elevated amid Fed uncertainty",
+    "link": "https://example.com/btc-volatility",
+    "summary": "Bitcoin trading volume spikes as uncertainty about Fed policy decisions continues to dominate market sentiment.",
+    "published": "2024-03-27T14:30:00Z",
+    "source": "CoinDesk",
+    "tags": ["bitcoin", "volatility", "trading"]
+  },
+  {
+    "title": "Ethereum Shanghai upgrade delivers on scalability promises",
+    "link": "https://example.com/eth-shanghai",
+    "summary": "Recent Ethereum Shanghai upgrade successfully reduces gas fees and improves transaction throughput for DeFi protocols.",
+    "published": "2024-03-26T10:15:00Z",
+    "source": "The Block",
+    "tags": ["ethereum", "scaling", "defi"]
+  },
+  {
+    "title": "SEC delays staking rules, positive sign for validators",
+    "link": "https://example.com/sec-staking",
+    "summary": "Securities and Exchange Commission postpones regulatory framework for staking services, reducing near-term compliance pressure.",
+    "published": "2024-03-25T09:45:00Z",
+    "source": "CoinTelegraph",
+    "tags": ["regulation", "staking", "eth"]
+  },
+  {
+    "title": "Institutional custody providers expand offerings",
+    "link": "https://example.com/custody-expansion",
+    "summary": "Major financial institutions announce expanded cryptocurrency custody services, signaling growing institutional confidence.",
+    "published": "2024-03-24T16:20:00Z",
+    "source": "Reuters",
+    "tags": ["institutions", "custody", "adoption"]
+  },
+  {
+    "title": "Crypto market correlation with traditional assets decreases",
+    "link": "https://example.com/correlation-drop",
+    "summary": "Analysis shows crypto markets increasingly decoupling from traditional equity markets, establishing independent price drivers.",
+    "published": "2024-03-23T11:30:00Z",
+    "source": "Bloomberg",
+    "tags": ["analysis", "correlation", "markets"]
+  }
+]

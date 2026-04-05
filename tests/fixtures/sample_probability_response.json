@@ -1,0 +1,113 @@
+{
+  "valid_response": {
+    "choices": [
+      {
+        "message": {
+          "content": "{\"probability\": 0.72, \"confidence\": 0.85, \"reasoning\": \"Strong bullish signals in recent news. Bitcoin momentum exceeds 60%, technical indicators show breakout potential. Risk: macro uncertainty remains.\"}"
+        }
+      }
+    ]
+  },
+  "valid_response_edge_case_zero": {
+    "choices": [
+      {
+        "message": {
+          "content": "{\"probability\": 0.0, \"confidence\": 0.9, \"reasoning\": \"Clear bearish indicators. No bullish news. Market structure broken.\"}"
+        }
+      }
+    ]
+  },
+  "valid_response_edge_case_one": {
+    "choices": [
+      {
+        "message": {
+          "content": "{\"probability\": 1.0, \"confidence\": 0.95, \"reasoning\": \"Absolutely certain outcome. All indicators confirm. No risk.\"}"
+        }
+      }
+    ]
+  },
+  "valid_response_low_confidence": {
+    "choices": [
+      {
+        "message": {
+          "content": "{\"probability\": 0.50, \"confidence\": 0.25, \"reasoning\": \"Highly uncertain. Mixed signals. Insufficient data.\"}"
+        }
+      }
+    ]
+  },
+  "malformed_json_missing_probability": {
+    "choices": [
+      {
+        "message": {
+          "content": "{\"confidence\": 0.85, \"reasoning\": \"Missing probability field.\"}"
+        }
+      }
+    ]
+  },
+  "malformed_json_invalid_bracket": {
+    "choices": [
+      {
+        "message": {
+          "content": "{\"probability\": 0.72, \"confidence\": 0.85, \"reasoning\": \"Unclosed bracket\""
+        }
+      }
+    ]
+  },
+  "malformed_json_probability_string": {
+    "choices": [
+      {
+        "message": {
+          "content": "{\"probability\": \"0.72\", \"confidence\": 0.85, \"reasoning\": \"Probability is a string not float.\"}"
+        }
+      }
+    ]
+  },
+  "probability_out_of_range_negative": {
+    "choices": [
+      {
+        "message": {
+          "content": "{\"probability\": -0.1, \"confidence\": 0.85, \"reasoning\": \"Negative probability.\"}"
+        }
+      }
+    ]
+  },
+  "probability_out_of_range_high": {
+    "choices": [
+      {
+        "message": {
+          "content": "{\"probability\": 1.5, \"confidence\": 0.85, \"reasoning\": \"Probability > 1.0.\"}"
+        }
+      }
+    ]
+  },
+  "rate_limit_429": {
+    "status": 429,
+    "error": {
+      "message": "Rate limit exceeded. Max 100 requests per minute."
+    }
+  },
+  "server_error_500": {
+    "status": 500,
+    "error": {
+      "message": "Internal Server Error"
+    }
+  },
+  "server_error_502": {
+    "status": 502,
+    "error": {
+      "message": "Bad Gateway"
+    }
+  },
+  "unauthorized_401": {
+    "status": 401,
+    "error": {
+      "message": "Unauthorized. Invalid API key."
+    }
+  },
+  "not_found_404": {
+    "status": 404,
+    "error": {
+      "message": "Model not found."
+    }
+  }
+}

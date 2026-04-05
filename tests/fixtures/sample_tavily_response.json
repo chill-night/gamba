@@ -1,0 +1,43 @@
+{
+  "answer": "Bitcoin has shown strong bullish momentum recently with several positive catalysts driving prices higher. Recent institutional adoption announcements and macroeconomic uncertainty are key factors.",
+  "query": "bitcoin price forecast 2024",
+  "response_time": 0.8,
+  "images": [],
+  "results": [
+    {
+      "title": "Bitcoin Surges Past $70K as Institutional Demand Peaks",
+      "url": "https://example.com/btc-70k",
+      "content": "Bitcoin reached new highs as major institutional investors announce larger positions. The momentum suggests further upside potential.",
+      "score": 0.95,
+      "raw_content": "BTC/USD rallied 5% on positive sentiment from major financial institutions"
+    },
+    {
+      "title": "Crypto Markets Rally on Rate Cut Speculation",
+      "url": "https://example.com/fed-rates",
+      "content": "Digital assets surge as markets price in potential rate cuts from the Federal Reserve, improving risk appetite.",
+      "score": 0.88,
+      "raw_content": "Fed officials signal potential pause in rate hikes, boosting risk sentiment"
+    },
+    {
+      "title": "Ethereum Fundamentals Strengthen in Q1 2024",
+      "url": "https://example.com/eth-q1",
+      "content": "Ethereum network activity reaches new all-time high with developer activity and DeFi TVL expanding rapidly.",
+      "score": 0.82,
+      "raw_content": "Ethereum dominance grows as ecosystem activity increases significantly"
+    },
+    {
+      "title": "Blockchain Adoption Accelerates in Enterprise Markets",
+      "url": "https://example.com/blockchain-enterprise",
+      "content": "Fortune 500 companies announce blockchain integration plans, signaling growing mainstream adoption.",
+      "score": 0.79,
+      "raw_content": "Major corporations begin blockchain deployments signaling institutional embrace"
+    },
+    {
+      "title": "Regulators Propose Clearer Crypto Framework",
+      "url": "https://example.com/regulations",
+      "content": "SEC and other regulators outline clearer guidelines for crypto assets, reducing regulatory uncertainty.",
+      "score": 0.75,
+      "raw_content": "Regulatory clarity improves market confidence in digital assets"
+    }
+  ]
+}
