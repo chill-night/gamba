@@ -60,7 +60,7 @@ class TestPollCycleJob:
                     no_price=0.35
                 ),
             ]
-            MockPolyClient.return_value.get_active_markets = AsyncMock(return_value=mock_markets)
+            MockPolyClient.return_value.get_markets = AsyncMock(return_value=mock_markets)
 
             # Mock news fetch
             mock_news = [
@@ -147,7 +147,7 @@ class TestPollCycleJob:
                     no_price=0.35
                 ),
             ]
-            MockPolyClient.return_value.get_active_markets = AsyncMock(return_value=mock_markets)
+            MockPolyClient.return_value.get_markets = AsyncMock(return_value=mock_markets)
             MockNewsClient.return_value.search = AsyncMock(return_value=[])
             MockProbEngine.return_value.evaluate = AsyncMock(
                 return_value=ProbabilityEstimate(probability=0.72)
@@ -191,7 +191,7 @@ class TestPollCycleJob:
         poll_cycle_job should catch API errors and continue (no crash).
 
         Expected behavior:
-        - PolymarketClient.get_active_markets() raises APIError
+        - PolymarketClient.get_markets() raises APIError
         - poll_cycle_job wraps call in try/except
         - Job logs error and returns gracefully (no exception)
         - Scheduler continues to next cycle
@@ -205,7 +205,7 @@ class TestPollCycleJob:
 
             # Simulate API failure (crash on markets fetch)
             from src.core.exceptions import APIError
-            MockPolyClient.return_value.get_active_markets = AsyncMock(
+            MockPolyClient.return_value.get_markets = AsyncMock(
                 side_effect=APIError("Polymarket API timeout")
             )
 

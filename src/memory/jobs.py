@@ -75,7 +75,7 @@ async def poll_cycle_job(
         )
 
         try:
-            markets = await polymarket_client.get_active_markets()
+            markets = await polymarket_client.get_markets()
             log.info("markets fetched", count=len(markets))
         except APIError as e:
             log.error("fetch markets failed", error=str(e), cycle_start=cycle_start)
@@ -205,13 +205,13 @@ async def check_settlement_job(
     Check for settled markets and calculate P&L on closed trades.
 
     Implements settlement polling:
-    1. Fetch settled markets from Polymarket
-    2. For each settled market:
-       - Query trade_store for signals in this market
-       - Calculate P&L using settlement_checker.calculate_pnl()
-       - Update trade_signals table with settlement_outcome, pnl_usd
-    3. Wrap external calls in try/except (no crashes)
-    4. Log settlement activity and P&L
+    1. Fetch unsettled signals from trade_store
+    2. For each signal, fetch market from Polymarket using get_market(market_id)
+    3. Check if market is settled (yes_price == 1.0 or 0.0)
+    4. Calculate P&L using settlement_checker.calculate_pnl()
+    5. Update trade_signals table with settlement_outcome, pnl_usd
+    6. Wrap external calls in try/except (no crashes)
+    7. Log settlement activity and P&L
 
     Args:
         polymarket_client: Polymarket API client
@@ -230,97 +230,125 @@ async def check_settlement_job(
     try:
         log.info("check_settlement_job starting", timestamp=settlement_start)
 
-        # ===== STEP 1: Fetch Settled Markets =====
+        # ===== STEP 1: Fetch All Signals (including unsettled ones) =====
         try:
-            settled_markets = await polymarket_client.get_settled_markets()
-            log.info("settled markets fetched", count=len(settled_markets))
-        except APIError as e:
-            log.error("fetch settled markets failed", error=str(e))
+            # Get all signals - we'll check settlement status by fetching the market
+            all_signals = await trade_store.get_signals() if hasattr(trade_store, 'get_signals') else []
+            log.info("signals loaded", count=len(all_signals) if all_signals else 0)
+        except Exception as e:
+            log.error("fetch signals failed", error=str(e))
             errors_encountered += 1
-            return  # Graceful exit
+            # Continue anyway with empty list - graceful degradation
+            all_signals = []
 
-        if not settled_markets:
-            log.info("no settled markets", timestamp=settlement_start)
+        if not all_signals:
+            log.info("no signals to check", timestamp=settlement_start)
             return
 
-        # ===== STEP 2: Process Each Settled Market =====
-        for market in settled_markets:
-            try:
-                settlements_checked += 1
-                log.info("checking settlement for market", market_id=market.id)
+        # ===== STEP 2: Process Each Signal and Check Market Settlement =====
+        processed_market_ids = set()
 
-                # Query signals for this market
+        for signal in all_signals:
+            try:
+                market_id = signal.market_id if hasattr(signal, 'market_id') else None
+                if not market_id:
+                    continue
+
+                # Skip if we already processed this market in this job run
+                if market_id in processed_market_ids:
+                    continue
+
+                processed_market_ids.add(market_id)
+                settlements_checked += 1
+
+                log.info("checking settlement for market", market_id=market_id)
+
+                # ===== STEP 2a: Fetch Individual Market =====
                 try:
-                    signals = await trade_store.get_signals_by_market(market_id=market.id)
-                    log.info("signals found for market", market_id=market.id, count=len(signals))
+                    market = await polymarket_client.get_market(market_id=market_id)
+                    if not market:
+                        log.warning("market not found", market_id=market_id)
+                        errors_encountered += 1
+                        continue
+
+                    log.info("market fetched", market_id=market_id, yes_price=market.yes_price)
                 except Exception as e:
-                    log.error("failed to query signals", market_id=market.id, error=str(e))
+                    log.error("failed to fetch market", market_id=market_id, error=str(e))
                     errors_encountered += 1
                     continue
 
-                # Process each signal
-                for signal in signals:
-                    try:
-                        # Determine settlement outcome from market price
-                        # YES=1.0, NO=0.0 indicate resolution
-                        if market.yes_price == 1.0:
-                            outcome = "YES"
-                        elif market.yes_price == 0.0:
-                            outcome = "NO"
-                        else:
-                            log.warning(
-                                "ambiguous market outcome",
-                                market_id=market.id,
-                                yes_price=market.yes_price
-                            )
-                            continue
+                # ===== STEP 2b: Check if Market is Settled =====
+                # YES=1.0, NO=0.0 indicate resolution
+                if market.yes_price != 1.0 and market.yes_price != 0.0:
+                    # Market not settled yet
+                    log.debug("market not settled yet", market_id=market_id, yes_price=market.yes_price)
+                    continue
 
+                outcome = "YES" if market.yes_price == 1.0 else "NO"
+                log.info("market is settled", market_id=market_id, outcome=outcome)
+
+                # ===== STEP 2c: Query Signals for This Market =====
+                try:
+                    market_signals = await trade_store.get_signals_by_market(market_id=market_id)
+                    log.info("signals found for market", market_id=market_id, count=len(market_signals) if market_signals else 0)
+                except Exception as e:
+                    log.error("failed to query signals", market_id=market_id, error=str(e))
+                    errors_encountered += 1
+                    continue
+
+                if not market_signals:
+                    log.debug("no signals for settled market", market_id=market_id)
+                    continue
+
+                # ===== STEP 2d: Process Each Signal =====
+                for sig in market_signals:
+                    try:
                         # Calculate P&L
                         try:
                             pnl = settlement_checker.calculate_pnl(
-                                side=signal.side,
+                                side=sig.side,
                                 outcome=outcome,
-                                entry_price=signal.entry_price if hasattr(signal, 'entry_price') else 0.5,
-                                quantity=signal.quantity if hasattr(signal, 'quantity') else 0,
+                                entry_price=sig.entry_price if hasattr(sig, 'entry_price') else 0.5,
+                                quantity=sig.quantity if hasattr(sig, 'quantity') else 0,
                                 final_price=market.yes_price
                             )
                             trades_settled += 1
                             total_pnl += pnl
                             log.info(
                                 "P&L calculated",
-                                market_id=market.id,
+                                market_id=market_id,
                                 outcome=outcome,
                                 pnl=pnl
                             )
                         except Exception as e:
-                            log.error("P&L calculation failed", market_id=market.id, error=str(e))
+                            log.error("P&L calculation failed", market_id=market_id, error=str(e))
                             errors_encountered += 1
                             continue
 
                         # Update trade_store with settlement
                         try:
                             await trade_store.mark_settled(
-                                market_id=market.id,
+                                market_id=market_id,
                                 outcome=outcome,
                                 pnl=pnl
                             )
                             log.info(
                                 "signal marked settled",
-                                market_id=market.id,
+                                market_id=market_id,
                                 pnl=pnl
                             )
                         except Exception as e:
-                            log.error("failed to mark settled", market_id=market.id, error=str(e))
+                            log.error("failed to mark settled", market_id=market_id, error=str(e))
                             errors_encountered += 1
                             continue
 
                     except Exception as e:
-                        log.error("unexpected error processing signal", market_id=market.id, error=str(e))
+                        log.error("unexpected error processing signal", market_id=market_id, error=str(e))
                         errors_encountered += 1
                         continue
 
             except Exception as e:
-                log.error("unexpected error in settlement check", market_id=market.id, error=str(e))
+                log.error("unexpected error in settlement check", error=str(e))
                 errors_encountered += 1
                 continue
 
